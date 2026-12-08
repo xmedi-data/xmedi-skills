@@ -1,18 +1,18 @@
 ---
 name: xmedi-comments
 description: >-
-  用极媒数据拉取一条抖音视频或一篇小红书笔记的一级评论。短链先解析成作品 ID。
+  用极媒数据拉取一条抖音视频、一篇小红书笔记或一条视频号作品的一级评论。短链先解析成作品 ID。
 ---
 
 # 极媒数据 · 评论
 
-用顾客自己的 API Key 取原始数据。先确认 `XMEDI_API_KEY` 已配置，需要时调用 `account_balance` 看余额（不扣费，单位是分）。
+用顾客自己的 API Key 取原始数据。先确认 `XMEDI_API_KEY` 已配置，需要时调用 `account_balance` 看余额（不扣费，单位是分）。没有 Key 时停止数据调用，打开 https://www.xmedi.cn/agent 按页面步骤注册，不要在查询过程中自行注册。
 
 官网：https://www.xmedi.cn/skills/xmedi-comments
 
 ## 什么时候用
 
-用户要某条抖音视频或某篇小红书笔记的评论。这一版只取一级评论，不取评论的回复，也不取公众号文章评论。
+用户要某条抖音视频、某篇小红书笔记或某条视频号作品的评论。这一版只取一级评论，不取评论的回复，也不取公众号文章评论。
 
 ## 先拿到作品 ID
 
@@ -23,9 +23,15 @@ description: >-
 
 `douyin_resolve_id` 和 `xhs_resolve_id` 的 `share_text`、`share_url`、`url` 只能填一个。已经有 ID 时不要再解析。
 
+视频号作品的评论只接 feed_id：
+
+- 只有视频号分享短链：先调 `channels_resolve_feed` 解析出作品信息，再用 `channels_feed_comments`。
+- 手里是 `export/` 开头的 export_id（号内搜索返回的那种）：它不是 feed_id，要先换成 feed_id——转换工具在内容搜索技能里，换完再调 `channels_feed_comments`。
+- feed_id 超过 JS 安全整数，按字符串原样保存和传递，不要转成数字。
+
 ## 翻页
 
-`douyin_video_comments` 和 `xhs_note_comments` 的下一页把 `data.next_cursor` 放进 `cursor`。用户没有说「下一页」或没有给出条数上限时，只取第一页。
+`douyin_video_comments`、`xhs_note_comments` 和 `channels_feed_comments` 的下一页把 `data.next_cursor` 放进 `cursor`。用户没有说「下一页」或没有给出条数上限时，只取第一页。
 
 ## 停止
 
