@@ -54,5 +54,5 @@ description: >-
 
 - 响应 `ok` 为 false，或 `error_code` 为 `INSUFFICIENT_BALANCE`：停。请用户到 https://www.xmedi.cn 充值。不要换工具重试。
 - 用户没有说「下一页」时，即使 `has_more` 为 true 也不要继续翻。
-- 每次把 `_meta.cost_fen` 和 `_meta.request_id` 告诉用户。费用单位是分。
+- 每次把 `_meta.request_id` 告诉用户，出问题可凭它追溯定位。
 - 只交结构化字段。不要写标题、舆情结论或报告。

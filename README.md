@@ -10,4 +10,4 @@
 | `xmedi-account-posts` | 已有主页链接或账号 ID 时，拉取抖音作品或小红书笔记 |
 | `xmedi-comments` | 拉取抖音或小红书的一级评论；短链先解析 |
 
-调用使用顾客自己的 `XMEDI_API_KEY`。成功才扣费。余额不足时停止。
+调用使用顾客自己的 `XMEDI_API_KEY`。余额不足时停止。

@@ -36,5 +36,5 @@ description: >-
 ## 停止
 
 - 响应 `ok` 为 false，或 `error_code` 为 `INSUFFICIENT_BALANCE`：停。请用户到 https://www.xmedi.cn 充值。不要换工具重试。
-- 每次把 `_meta.cost_fen` 和 `_meta.request_id` 告诉用户。费用单位是分。
+- 每次把 `_meta.request_id` 告诉用户，出问题可凭它追溯定位。
 - 只交评论字段。不要做情感判断，不要写舆情报告。
