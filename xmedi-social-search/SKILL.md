@@ -23,7 +23,7 @@ description: >-
 | 需求 | 工具 | 翻页 |
 | --- | --- | --- |
 | 公众号文章 | `wechat_search_articles` | 下一页把 `data.next_cursor` 放进 `cursor` |
-| 抖音视频 | `douyin_search_videos` | 同上。`publish_time_type`：0 不限，1 一天，7 一周，180 半年。`sort_type`：0 综合，1 最多点赞，2 最新 |
+| 抖音视频 | `douyin_search_videos` | 同上。`publish_time_type`：0 不限，1 一天，7 一周，180 半年。`sort_type`：0 综合，1 最多点赞，2 最新。旧的纯数字 `cursor` 已失效，从第一页重取 |
 | 小红书笔记 | `xhs_search_notes` | 同上 |
 | 一条抖音的详情 | `douyin_video_detail` | 不翻页。`aweme_id`、`url`、`share_text` 只能填一个 |
 | 一条小红书笔记的详情 | `xhs_note_detail` | 不翻页。`note_id`、`url`、`share_text` 只能填一个 |
