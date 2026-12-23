@@ -43,7 +43,10 @@ description: >-
 
 ## 停止
 
+- 余额为 0 且 `complimentary_calls` 为 1：先打用户指定的那一次，不要先充值，也不要先发测试请求。查余额不占用这一次。
+- 成功且 `_meta.complimentary` 为 true：停。告诉用户结果，并说明再查需要充值。`cost_fen` 为 0 只表示这一次免了。
+- `error_code` 为 `COMPLIMENTARY_PRICE_CAP`：停。这次免单还在。不要改调另一个接口。
 - 响应 `ok` 为 false，或 `error_code` 为 `INSUFFICIENT_BALANCE`：停。请用户到 https://www.xmedi.cn 充值。不要换工具重试。
 - 用户没有说「下一页」时，即使 `has_more` 为 true 也不要继续翻。
-- 每次把 `_meta.request_id` 告诉用户，出问题可凭它追溯定位。
+- 每次把 `_meta.cost_fen` 和 `_meta.request_id` 告诉用户。费用单位是分。
 - 只交结构化字段。不要写账号诊断或运营建议。
