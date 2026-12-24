@@ -1,7 +1,7 @@
 ---
 name: xmedi-account-posts
 description: >-
-  用极媒数据拉取一个已知抖音、小红书账号或视频号的作品。必须已有主页链接、账号 ID 或 channel_id。
+  用极媒数据拉取一个已知抖音、小红书、公众号或视频号的作品。必须已有主页链接、账号 ID、gh_ 原始 ID 或 channel_id。
 ---
 
 # 极媒数据 · 账号作品
@@ -16,9 +16,9 @@ description: >-
 
 没有主页链接、也没有账号 ID 时停下来问用户。抖音和小红书不要用昵称、关键词或搜索去猜是哪一个账号。
 
-视频号例外：接口认的是 `v2_…@finder` 形式的 channel_id，只有昵称时按内容搜索技能的规程搜候选确认。有视频号分享短链或 sph 短号时，先用 `channels_resolve_account` 解析出 channel_id。
+公众号历史发文只接 `gh_` 开头的原始 ID。只有名称、没有原始 ID 时停下来问用户，不要按名称猜测。接口可能要等数十秒。
 
-这一版不拉取微信公众号的历史发文。
+视频号例外：接口认的是 `v2_…@finder` 形式的 channel_id，只有昵称时按内容搜索技能的规程搜候选确认。有视频号分享短链或 sph 短号时，先用 `channels_resolve_account` 解析出 channel_id。
 
 ## 工具
 
@@ -26,6 +26,7 @@ description: >-
 | --- | --- | --- | --- |
 | 抖音 | `douyin_user_posts` | `sec_user_id` 与主页 `share_url` 只能填一个 | 下一页把 `data.next_cursor` 放进 `cursor` |
 | 小红书 | `xhs_user_notes` | `user_id` 与主页 `share_url` 只能填一个 | 同上 |
+| 公众号 | `wechat_account_posts` | `account_id` 与 `gh_id` 只能填一个，都是 `gh_` 开头 | 同上 |
 | 视频号 | `channels_feeds_list` | 只接 channel_id（`v2_…@finder`） | 同上 |
 
 抖音主页形如 `https://www.douyin.com/user/...`。小红书主页形如 `https://www.xiaohongshu.com/user/profile/...`。

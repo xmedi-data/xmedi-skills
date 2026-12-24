@@ -1,7 +1,7 @@
 ---
 name: xmedi-social-search
 description: >-
-  用极媒数据按关键词搜索微信公众号文章、抖音视频、小红书笔记和视频号。用户已经有链接或作品 ID 时，只查这一条详情。
+  用极媒数据按关键词搜索微信公众号文章、抖音视频、小红书笔记和视频号。用户已经有链接或作品 ID 时，只查这一条详情。公众号已有文章链接时直接取正文，不要先搜索。
 ---
 
 # 极媒数据 · 内容搜索
@@ -15,6 +15,7 @@ description: >-
 - 用户要按关键词找公众号文章、抖音视频、小红书笔记。
 - 用户只有视频号昵称，要找到对应的 channel_id。
 - 用户已经给出一条作品链接、分享文案或作品 ID，只要这一条的详情。
+- 用户已经给出公众号文章链接或 sn，只要这一篇的正文。
 
 不要拉取评论。拉账号作品列表是另一个技能的任务。
 
@@ -22,7 +23,9 @@ description: >-
 
 | 需求 | 工具 | 翻页 |
 | --- | --- | --- |
-| 公众号文章 | `wechat_search_articles` | 下一页把 `data.next_cursor` 放进 `cursor` |
+| 公众号文章 | `wechat_search_articles` | 下一页把 `data.next_cursor` 放进 `cursor`。搜索只到标题和链接 |
+| 一条公众号文章的正文 | `wechat_article_detail` | 不翻页。`url`、`article_url`、`article_id` 只能填一个 |
+| 一条公众号文章的排版 HTML | `wechat_article_html` | 不翻页。只要排版或图片时才调，不要和详情连打同一条 |
 | 抖音视频 | `douyin_search_videos` | 同上。`publish_time_type`：0 不限，1 一天，7 一周，180 半年。`sort_type`：0 综合，1 最多点赞，2 最新。旧的纯数字 `cursor` 已失效，从第一页重取 |
 | 小红书笔记 | `xhs_search_notes` | 同上 |
 | 一条抖音的详情 | `douyin_video_detail` | 不翻页。`aweme_id`、`url`、`share_text` 只能填一个 |
@@ -38,10 +41,12 @@ description: >-
 
 ## 已有链接或作品 ID
 
+- 公众号已有文章链接或 sn 时，直接交给 `wechat_article_detail`，不要先搜索。`digest` 是摘要，不是正文。
+- 只要排版或图片时才调 `wechat_article_html`。默认正文走详情，不要和详情连打同一条。
 - 抖音短链、长链或分享文案直接交给 `douyin_video_detail`。小红书短链放进 `xhs_note_detail` 的 `share_text`。
 - 已经是作品 ID 时只传 ID，不要再传链接。
 - 解析或查询失败就停。不要改用关键词把标题搜一遍，不要去拉账号的作品列表。
-- 同一条内容只调一个详情工具。这一版没有公众号文章详情工具；文章搜索已经返回标题和链接，不够时让用户看 https://www.xmedi.cn/docs?utm_source=github_skills 。
+- 同一条内容只调一个详情工具。
 
 ## 视频号的两种 ID
 
