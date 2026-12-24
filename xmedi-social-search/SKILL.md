@@ -6,9 +6,9 @@ description: >-
 
 # 极媒数据 · 内容搜索
 
-用顾客自己的 API Key 取原始数据。先确认 `XMEDI_API_KEY` 已配置，需要时调用 `account_balance` 看余额（不扣费，单位是分）。没有 Key 时停止数据调用，打开 https://www.xmedi.cn/agent 按页面步骤注册，不要在查询过程中自行注册。
+用顾客自己的 API Key 取原始数据。先确认 `XMEDI_API_KEY` 已配置，需要时调用 `account_balance` 看余额（不扣费，单位是分）。没有 Key 时停止数据调用，打开 https://www.xmedi.cn/agent?utm_source=github_skills 按页面步骤注册，不要在查询过程中自行注册。
 
-官网：https://www.xmedi.cn/skills/xmedi-social-search
+官网：https://www.xmedi.cn/skills/xmedi-social-search?utm_source=github_skills
 
 ## 什么时候用
 
@@ -41,7 +41,7 @@ description: >-
 - 抖音短链、长链或分享文案直接交给 `douyin_video_detail`。小红书短链放进 `xhs_note_detail` 的 `share_text`。
 - 已经是作品 ID 时只传 ID，不要再传链接。
 - 解析或查询失败就停。不要改用关键词把标题搜一遍，不要去拉账号的作品列表。
-- 同一条内容只调一个详情工具。这一版没有公众号文章详情工具；文章搜索已经返回标题和链接，不够时让用户看 https://www.xmedi.cn/docs 。
+- 同一条内容只调一个详情工具。这一版没有公众号文章详情工具；文章搜索已经返回标题和链接，不够时让用户看 https://www.xmedi.cn/docs?utm_source=github_skills 。
 
 ## 视频号的两种 ID
 

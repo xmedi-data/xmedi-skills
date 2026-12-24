@@ -6,9 +6,9 @@ description: >-
 
 # 极媒数据 · 评论
 
-用顾客自己的 API Key 取原始数据。先确认 `XMEDI_API_KEY` 已配置，需要时调用 `account_balance` 看余额（不扣费，单位是分）。没有 Key 时停止数据调用，打开 https://www.xmedi.cn/agent 按页面步骤注册，不要在查询过程中自行注册。
+用顾客自己的 API Key 取原始数据。先确认 `XMEDI_API_KEY` 已配置，需要时调用 `account_balance` 看余额（不扣费，单位是分）。没有 Key 时停止数据调用，打开 https://www.xmedi.cn/agent?utm_source=github_skills 按页面步骤注册，不要在查询过程中自行注册。
 
-官网：https://www.xmedi.cn/skills/xmedi-comments
+官网：https://www.xmedi.cn/skills/xmedi-comments?utm_source=github_skills
 
 ## 什么时候用
 
